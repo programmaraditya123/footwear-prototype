@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Product - Luxe Step Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-surface": "#2d3133",
+                        "surface-container": "#eceef0",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "on-background": "#191c1e",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#271901",
+                        "on-tertiary-container": "#98805d",
+                        "inverse-on-surface": "#eff1f3",
+                        "inverse-primary": "#bec6e0",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "secondary-container": "#dfe0e0",
+                        "on-error-container": "#93000a",
+                        "secondary": "#5d5f5f",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#191c1e",
+                        "tertiary": "#000000",
+                        "primary-container": "#131b2e",
+                        "on-secondary-container": "#616363",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#271901",
+                        "on-surface-variant": "#45464d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md-mobile": ["Inter"],
+                        "price-display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "price-display": ["24px", { "lineHeight": "24px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex w-full min-h-screen m-0 p-0 overflow-x-hidden">
+<!-- SideNavBar Component from JSON -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest dark:bg-primary-container shadow-sm dark:shadow-none flex flex-col p-4 gap-2 z-40 hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-4 px-4 py-6 mb-4">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A minimalist, high-contrast, modern corporate logo for 'Luxe Step'. The logo features a sleek, abstract geometric shape resembling a dynamic, forward-moving step or shoe silhouette. The color palette uses deep, pristine blacks and brilliant whites, accented with a vibrant touch of orange to signify premium quality and speed. The aesthetic is clean, professional, and sophisticated, echoing high-end technology and sports brands." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1faKLmL5PcPxNY-EQzsbQszBS_cpKjF7jnk41NnbdzC_4i9U3_gY06gFjC-TFL1ZU82gAqFYVs03NDiaLpftLvsjaO21NNA_I2YKTUhddZbOqntqqzGAOZMJXvSWoh8M6hKxiFrrh7Ve_dJqmoIrTXrA3vZ6LjuZwZ73rUqDCxreamlcDbDGOxoTwiibIP6DOlCUJj4a813PcCcUUhvTs5he2JzZ8OQZYpwYH-9ck50XqzU1h5czqxw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed !text-[24px] !leading-[32px]">Luxe Step</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Admin Panel</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-primary-container hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant/50 rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="/admin.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed bg-secondary-container dark:bg-on-primary-fixed-variant rounded-lg font-bold scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-lg text-label-lg">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-primary-container hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant/50 rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="/categorymanagement.html">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-lg text-label-lg">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-primary-container hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant/50 rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-lg text-label-lg">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-primary-container hover:bg-surface-container dark:hover:bg-on-primary-fixed-variant/50 rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+<!-- CTA -->
+<div class="mt-auto px-2">
+<button class="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-on-surface-variant transition-colors scale-98 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" style="color: #FF5A00;">add</span>
+                Add Product
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-64 w-full">
+<!-- TopAppBar Component from JSON -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center h-20 px-8 bg-surface/80 backdrop-blur-md dark:bg-background/80 flat no shadows">
+<!-- Left: Search (from search_bar logic) -->
+<div class="flex items-center w-1/3 min-w-[200px]">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Search inventory..." type="text"/>
+</div>
+</div>
+<!-- Center: Brand Logo (Only visible on mobile if hidden on web, but specs don't specify, we'll hide on web to avoid duplication) -->
+<div class="md:hidden flex items-center justify-center font-headline-md-mobile text-headline-md-mobile font-bold text-primary dark:text-primary-fixed">
+                Luxe Step Admin
+            </div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-6 justify-end w-1/3">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100 p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100 p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container cursor-pointer shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional, high-quality headshot of a modern corporate administrator, used as an avatar. The person is styled cleanly against a neutral, bright white background. The lighting is soft and even, typical of high-end corporate portraiture, fitting seamlessly into a minimalist, light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCVHGI9ilVzyB3ZAIHBd2IgRaxEKX8NBdnf7qpsQh0WlJxicdkiTUJHZljCaZqYub7EfUpa_rg5Nq4QIDSt3G1rR-R9M-H8_z4E7ZPG-jOb5CMGbF5_kWjzF1dWVpMl2WPAleueTPqnJ-oWYghe5iFXnOtW0PF1FCyrzitYVVk5NSvrLBBGFxrlKum7mqPYo5F1fq6SLefANnzNkxu4d0nmKkkGtEP-Abb_cCHjunYAk4eNcmTTh2Zqw"/>
+</div>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<main class="flex-1 p-gutter md:p-margin-desktop overflow-y-auto w-full max-w-container-max mx-auto">
+<!-- Header & Breadcrumbs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-[40px]">
+<div class="flex flex-col gap-2">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md !text-[14px]">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Inventory</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Add Product</span>
+</div>
+<h1 class="font-headline-md text-headline-md md:font-display-lg md:text-display-lg text-on-surface m-0">Add New Product</h1>
+</div>
+<!-- Top Actions -->
+<div class="flex items-center gap-4 shrink-0">
+<button class="px-[32px] py-[16px] bg-on-primary text-primary border border-primary rounded-lg font-label-lg text-label-lg hover:bg-surface-container transition-colors min-h-touch-target-min">
+                        Cancel
+                    </button>
+<button class="px-[32px] py-[16px] bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center gap-2 hover:bg-on-surface-variant transition-colors min-h-touch-target-min shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+<span class="material-symbols-outlined text-[20px]" style="color: #FF5A00;">save</span>
+                        Save Product
+                    </button>
+</div>
+</div>
+<!-- Form Layout (Bento Grid Style) -->
+<form class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Wider for Main Info) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Basic Information Card -->
+<div class="bg-on-primary rounded-xl p-[32px] shadow-[0_16px_40px_rgba(0,0,0,0.04)] border border-surface-container">
+<h2 class="font-body-lg text-body-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span> Basic Information
+                        </h2>
+<div class="flex flex-col gap-6">
+<!-- Product Name -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="product_name">Product Name</label>
+<input class="w-full px-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none" id="product_name" placeholder="e.g. Kinetic Heritage Runner" type="text"/>
+</div>
+<!-- Article Number / SKU -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="sku">Article Number (SKU)</label>
+<input class="w-full px-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none" id="sku" placeholder="e.g. KH-RN-001" type="text"/>
+</div>
+<!-- Rich Text Description -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="description">Product Description</label>
+<div class="w-full border border-surface-container rounded-lg bg-surface-container-low overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<!-- Fake Toolbar -->
+<div class="flex items-center gap-2 p-2 border-b border-surface-container bg-surface-container-lowest">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">format_bold</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">format_italic</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">format_list_bulleted</span></button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">link</span></button>
+</div>
+<textarea class="w-full px-4 py-4 bg-transparent border-none font-body-md text-body-md text-on-surface resize-none focus:ring-0 outline-none" id="description" placeholder="Describe the product details, fit, and materials..." rows="5"></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Media Card -->
+<div class="bg-on-primary rounded-xl p-[32px] shadow-[0_16px_40px_rgba(0,0,0,0.04)] border border-surface-container">
+<h2 class="font-body-lg text-body-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">image</span> Product Media
+                        </h2>
+<div class="flex flex-col gap-6">
+<!-- Drag & Drop Zone -->
+<div class="w-full border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low p-8 flex flex-col items-center justify-center gap-4 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-[64px] h-[64px] rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[32px] text-primary">cloud_upload</span>
+</div>
+<div class="text-center">
+<p class="font-label-lg text-label-lg text-on-surface">Click or drag images here to upload</p>
+<p class="font-body-md text-body-md !text-[14px] text-on-surface-variant mt-1">PNG, JPG or WebP. Max 5MB per file.</p>
+</div>
+<button class="mt-2 px-6 py-2 bg-on-primary text-primary border border-surface-container rounded-lg font-label-lg text-label-lg shadow-sm" type="button">
+                                    Browse Files
+                                </button>
+</div>
+<!-- Previews Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Main Image Preview (Filled) -->
+<div class="aspect-square rounded-lg border border-surface-container overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="A highly detailed, ultra-realistic product photography shot of a single high-end modern sneaker (Kinetic Heritage) angled slightly to show the side profile and sole. The sneaker sits against a pure white, minimalist background with soft, studio-quality lighting creating a subtle, high-end drop shadow. The shoe features deep navy blue materials, crisp white midsoles, and striking bright orange accents on the sole and heel tab. The aesthetic is clean, premium, and functional, matching modern e-commerce standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVoz0abQEB7gjGV8eW7LJy7z4k_9ucIyhryu-oKVrqBnICQ5nrjhk_9vUPvUX4OAKdALKjsbx_gpGNAi7aoR0RmFRzWsu75HKBiVHrPkaDftpn5gNUVl8Ra8RF53h8JK1-Fp-zUYKz1DiesoR4UVP0qKN-xh0jn93q2aBbw694U5Hl2wJ39f1FZh4zwEJ-HIqfEOkhJvra-viXh3j9hivOybRIs8jvBlJuWtJfIoO_LYrs_Yz68QW9Zg"/>
+<div class="absolute inset-0 bg-primary/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity gap-2">
+<button class="p-2 bg-on-primary text-error rounded-full hover:bg-surface-container-lowest" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+<span class="text-on-primary font-label-lg text-label-lg !text-[12px] bg-primary/80 px-2 py-1 rounded">Main Image</span>
+</div>
+</div>
+<!-- Empty Slots -->
+<div class="aspect-square rounded-lg border-2 border-dashed border-outline-variant bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">add_photo_alternate</span>
+</div>
+<div class="aspect-square rounded-lg border-2 border-dashed border-outline-variant bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">add_photo_alternate</span>
+</div>
+<div class="aspect-square rounded-lg border-2 border-dashed border-outline-variant bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">add_photo_alternate</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Sticky Side Settings) -->
+<div class="flex flex-col gap-6">
+<!-- Inventory & Pricing Card -->
+<div class="bg-on-primary rounded-xl p-[32px] shadow-[0_16px_40px_rgba(0,0,0,0.04)] border border-surface-container">
+<h2 class="font-body-lg text-body-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span> Inventory &amp; Pricing
+                        </h2>
+<div class="flex flex-col gap-6">
+<!-- Price -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="price">Base Price</label>
+<div class="relative w-full">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-price-display text-price-display text-on-surface-variant !text-[18px]">$</span>
+<input class="w-full pl-8 pr-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none" id="price" placeholder="0.00" type="number"/>
+</div>
+</div>
+<!-- Initial Stock -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="stock">Initial Stock Level</label>
+<input class="w-full px-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none" id="stock" placeholder="0" type="number"/>
+</div>
+<!-- Available Sizes (Multi-Select Fake) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface flex justify-between">
+                                    Available Sizes (US)
+                                    <span class="text-primary font-normal cursor-pointer hover:underline text-[14px]">Select All</span>
+</label>
+<div class="grid grid-cols-4 gap-2">
+<!-- Size Buttons -->
+<button class="py-2 rounded border border-surface-container bg-primary text-on-primary font-label-lg text-label-lg !text-[14px]" type="button">7</button>
+<button class="py-2 rounded border border-surface-container bg-primary text-on-primary font-label-lg text-label-lg !text-[14px]" type="button">7.5</button>
+<button class="py-2 rounded border border-surface-container bg-primary text-on-primary font-label-lg text-label-lg !text-[14px]" type="button">8</button>
+<button class="py-2 rounded border border-surface-container bg-surface-container-lowest text-on-surface font-label-lg text-label-lg !text-[14px] hover:bg-surface-container" type="button">8.5</button>
+<button class="py-2 rounded border border-surface-container bg-surface-container-lowest text-on-surface font-label-lg text-label-lg !text-[14px] hover:bg-surface-container" type="button">9</button>
+<button class="py-2 rounded border border-surface-container bg-surface-container-lowest text-on-surface font-label-lg text-label-lg !text-[14px] hover:bg-surface-container" type="button">9.5</button>
+<button class="py-2 rounded border border-surface-container bg-surface-container-lowest text-on-surface font-label-lg text-label-lg !text-[14px] hover:bg-surface-container" type="button">10</button>
+<button class="py-2 rounded border border-surface-container bg-surface-container-lowest text-on-surface font-label-lg text-label-lg !text-[14px] hover:bg-surface-container" type="button">11</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Classification Card -->
+<div class="bg-on-primary rounded-xl p-[32px] shadow-[0_16px_40px_rgba(0,0,0,0.04)] border border-surface-container">
+<h2 class="font-body-lg text-body-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">category</span> Classification
+                        </h2>
+<div class="flex flex-col gap-6">
+<!-- Category Select -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="category">Category</label>
+<select class="w-full px-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none appearance-none cursor-pointer" id="category">
+<option disabled="" selected="" value="">Select category...</option>
+<option value="men">Men's Footwear</option>
+<option value="women">Women's Footwear</option>
+<option value="kids">Kids' Footwear</option>
+<option value="sports">Sports &amp; Performance</option>
+</select>
+</div>
+<!-- Occasion Select -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="occasion">Occasion</label>
+<select class="w-full px-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none appearance-none cursor-pointer" id="occasion">
+<option disabled="" selected="" value="">Select occasion...</option>
+<option value="casual">Casual Daily</option>
+<option value="running">Running / Athletic</option>
+<option value="formal">Formal / Dress</option>
+<option value="outdoor">Outdoor / Hiking</option>
+</select>
+</div>
+<!-- Brand Select -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="brand">Brand</label>
+<select class="w-full px-4 py-[16px] bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary outline-none appearance-none cursor-pointer" id="brand">
+<option value="luxe_step">Luxe Step (In-house)</option>
+<option value="partner_1">Partner Brand A</option>
+<option value="partner_2">Partner Brand B</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</form>
+<!-- Bottom Spacing -->
+<div class="h-20 w-full"></div>
+</main>
+</div>
+</body></html>

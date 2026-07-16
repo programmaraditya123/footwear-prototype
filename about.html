@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | Luxe Step</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1a1c1c",
+                        "inverse-primary": "#bec6e0",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#98805d",
+                        "secondary-container": "#dfe0e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "primary": "#000000",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed": "#e2e2e2",
+                        "outline": "#76777d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-container": "#271901",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "secondary": "#5d5f5f",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#000000",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#271901",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#616363"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "price-display": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "price-display": ["24px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-on-surface text-primary dark:text-inverse-primary font-label-lg text-label-lg docked full-width top-0 sticky z-50 shadow-sm flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-20 shadow-sm hidden md:flex">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">
+            LUXE STEP
+        </div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/index.html">Home</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/shop.html">Shop</a>
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary pb-1 hover:opacity-80 transition-opacity" href="/about.html">About</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/wishlist.html">Wishlist</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity" data-icon="search">search</span>
+<a class="font-label-lg text-label-lg text-primary dark:text-inverse-primary hover:opacity-80 transition-opacity" href="#">Login</a>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 md:hidden bg-surface dark:bg-on-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] shadow-lg z-50 font-label-lg-mobile text-label-lg-mobile text-primary dark:text-inverse-primary">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="category">category</span>
+<span>Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="favorite">favorite</span>
+<span>Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl p-2 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="storefront">storefront</span>
+<span>About</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<main class="w-full pb-32 md:pb-0">
+<!-- Hero Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop py-20 max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2 flex flex-col items-start gap-6">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">Rooted in Heritage.<br/>Dedicated to You.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Discover the legacy of premium footwear crafted with precision and care, serving our community for generations.</p>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-8 py-4 rounded hover:opacity-80 transition-opacity flex items-center gap-2 mt-4 min-h-[48px]">
+                    Explore Our History
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="w-full md:w-1/2 h-[400px] md:h-[600px] bg-surface-container rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover absolute inset-0" data-alt="A detailed, high-resolution lifestyle photograph of a master shoemaker carefully inspecting a beautifully crafted leather boot in a modern, light-filled workshop. The scene uses the 'Modern Corporate Minimalism' aesthetic with a bright, light-mode palette, crisp whites, soft greys, and subtle warm leather tones. The lighting is natural and flattering, creating a premium, artisanal mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc6EKti_YBfAMrgPkssn8pxUcQwmbEQBnwA_wMWnAqB1Y3BDI4g8nT29-sW2EvpY2LnPE-DAdIEgBCASoGYMcfa34AN9JLv8KD2DysPyK5eDP5YcEfVLHg2o8TUlX6Zh1xKvpBNhljz8WPmMEQwHilu2y7N0ZAr5-SpHlTnwcZZsmK6Zszll8oAQvVO8g0CDklL3D7-ss100ZQ7_bPSnoBg-EKVRprAq4dL9su72MDrL4JKe0uvATE8w"/>
+</div>
+</section>
+<!-- Our Story -->
+<section class="w-full bg-surface-container-low py-24 mt-20">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row gap-16 items-center">
+<div class="w-full md:w-5/12 h-[500px] rounded-lg overflow-hidden relative shadow-[0_24px_40px_rgba(0,0,0,0.06)] group hover:scale-[1.02] transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="A highly detailed architectural shot of a sleek, minimalist footwear boutique exterior in a small European village setting. The storefront features large glass windows, clean typography, and a bright, welcoming interior. The image embodies the 'Modern Corporate Minimalism' style, using a clean light-mode palette of pristine whites, cool greys, and deep navy accents, radiating a premium and trustworthy mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUu1Ga1DWFN1bP0-kWU8Z4hjqwRo9WemO8iVCsWfg5vdV6N6QdfMIY2slgILXxThI7jKzw1paZsUBFHPTbLO8DJKp6fBslB35Jr-tQviP5NcL9IY_wrF9EnLDF5WWNskX5kRrbzcn9iN2e9NtgisQR_Lun_goMs5bO0iTvgLoOrstNDZaG9kR_uTn_m0z8sAGFfjRl5hAhHQvOtsev1kmn2AHBETivMjh8y82t8hp6-SabjF889s2Fyg"/>
+</div>
+<div class="w-full md:w-7/12 flex flex-col gap-8">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">30+ Years of Craftsmanship</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        For over three decades, Luxe Step has been more than just a store; it’s a cornerstone of the local community. We began with a simple belief: everyone deserves footwear that combines uncompromising comfort with enduring style. 
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Our journey started in a small workshop, serving local families who demanded quality. Today, while our reach has expanded through our digital showroom, our commitment to artisanal quality and serving villages across the region remains steadfast. Every pair tells a story of heritage, dedication, and the pursuit of perfection.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Mission & Vision Bento -->
+<section class="px-margin-mobile md:px-margin-desktop py-24 max-w-container-max mx-auto mt-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface p-12 rounded-xl shadow-[0_16px_32px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col items-start gap-6 hover:shadow-[0_24px_48px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-3xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Our Mission</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        To provide premium, uncompromisingly comfortable footwear for every family member, blending traditional craftsmanship with modern design to elevate everyday life.
+                    </p>
+</div>
+<div class="bg-primary text-on-primary p-12 rounded-xl shadow-[0_16px_32px_rgba(0,0,0,0.1)] flex flex-col items-start gap-6 hover:shadow-[0_24px_48px_rgba(0,0,0,0.15)] hover:-translate-y-1 transition-all duration-300">
+<div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center text-on-primary mb-2">
+<span class="material-symbols-outlined text-3xl" data-icon="visibility">visibility</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-primary">Our Vision</h3>
+<p class="font-body-md text-body-md text-on-primary/80">
+                        To be the most trusted footwear destination in the region, recognized for our commitment to quality, community engagement, and an unparalleled digital-first showroom experience.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Values -->
+<section class="w-full bg-surface-bright py-24 mt-12">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center flex flex-col items-center">
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-16">The Luxe Step Promise</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 w-full">
+<div class="flex flex-col items-center gap-4 group">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" data-icon="handyman">handyman</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Quality Craftsmanship</span>
+</div>
+<div class="flex flex-col items-center gap-4 group">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" data-icon="verified_user">verified_user</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Trusted by Generations</span>
+</div>
+<div class="flex flex-col items-center gap-4 group">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" data-icon="diamond">diamond</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Affordable Luxury</span>
+</div>
+<div class="flex flex-col items-center gap-4 group">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" data-icon="support_agent">support_agent</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Personalized Service</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-surface dark:bg-tertiary text-on-primary dark:text-on-tertiary font-body-md text-body-md full-width mt-20 w-full py-16 px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto mb-20 md:mb-0">
+<div class="flex flex-col gap-4">
+<span class="text-headline-md font-headline-md text-white font-bold">LUXE STEP</span>
+<p class="text-outline-variant mt-4 max-w-xs">Elevating everyday journeys with premium craftsmanship and heritage design.</p>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-lg text-label-lg text-white mb-2">Customer Care</span>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Returns</a>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Shipping Info</a>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Size Guide</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-lg text-label-lg text-white mb-2">Legal</span>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Privacy Policy</a>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-lg text-label-lg text-white mb-2">Visit Us</span>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Store Locator</a>
+<a class="text-outline-variant hover:text-white transition-colors min-h-[48px] flex items-center" href="#">Book Fitting</a>
+</div>
+<div class="col-span-1 md:col-span-4 border-t border-outline-variant/30 mt-12 pt-8 text-center text-outline-variant text-sm">
+            © 2024 Luxe Step. All rights reserved.
+        </div>
+</footer>
+</body></html>

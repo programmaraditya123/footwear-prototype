@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxe Step - Product Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#000000",
+                        "on-surface": "#191c1e",
+                        "outline": "#76777d",
+                        "on-surface-variant": "#45464d",
+                        "secondary-container": "#dfe0e0",
+                        "primary-fixed": "#dae2fd",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline-variant": "#c6c6cd",
+                        "error": "#ba1a1a",
+                        "primary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container": "#eceef0",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "tertiary-fixed": "#fcdeb5",
+                        "tertiary-container": "#271901",
+                        "secondary": "#5d5f5f",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "surface": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1e",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "on-tertiary-fixed": "#271901",
+                        "on-tertiary-container": "#98805d",
+                        "on-secondary-container": "#616363",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "touch-target-min": "48px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "price-display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-md-mobile": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["20px", { lineHeight: "30px", fontWeight: "400" }],
+                        "price-display": ["24px", { lineHeight: "24px", fontWeight: "700" }],
+                        "body-md": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "display-lg-mobile": ["36px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["30px", { lineHeight: "38px", fontWeight: "600" }],
+                        "headline-md-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "label-lg": ["16px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-on-surface docked full-width top-0 sticky z-50 shadow-sm flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-20 hidden md:flex">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">
+            LUXE STEP
+        </div>
+<nav class="flex space-x-8">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-lg text-label-lg hover:opacity-80 transition-opacity" href="/index.html">Home</a>
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary pb-1 font-label-lg text-label-lg hover:opacity-80 transition-opacity" href="#">Shop</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-lg text-label-lg hover:opacity-80 transition-opacity" href="#">About</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-lg text-label-lg hover:opacity-80 transition-opacity" href="/wishlist.html">Wishlist</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-lg text-label-lg hover:opacity-80 transition-opacity" href="/contact.html">Contact</a>
+</nav>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-opacity">search</span>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded-full hover:opacity-80 transition-opacity">Login</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<!-- Breadcrumbs -->
+<div class="flex items-center space-x-2 text-on-surface-variant text-sm mb-8">
+<a class="hover:text-primary" href="/index.html">Home</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary" href="/shop.html">Shop</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-medium">Urban Explorer Boot</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter lg:gap-16">
+<!-- Image Gallery -->
+<div class="space-y-4">
+<div class="aspect-square bg-surface-container rounded-2xl overflow-hidden relative group">
+<img alt="Product Image Main" class="w-full h-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-105" data-alt="A high-resolution, professional studio shot of a premium leather boot. The lighting is soft and even, highlighting the rich texture of the leather and the sturdy construction of the sole. The background is a stark, crisp white, keeping the focus entirely on the product. The overall aesthetic is clean, modern, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1CqeNWLN4CsWZ-mDyFvrOXKn80uLRhd_BCmz1yGh29VeNQNe-9w0BrzqhflC-UAhLZ8pYF3qJ_nIaG9OA23RqyaBlrvURwxg66WVbNoojfHxV1R9k7mrorJ5v_-f8oz4EMapGZ50EnJh9kkEGllwVuEqLmrTmYw5XSx1Fa-FddK0m24jbhb4-eyK8SvyEoozgO2LCYjT8qMVbrdySmBQpogyuAVeKu-J1ijLyD2sMgjTjlvc2Nhcf1g"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer border-2 border-primary">
+<img alt="Thumbnail 1" class="w-full h-full object-cover mix-blend-multiply" data-alt="A close-up shot of the premium leather boot focusing on the intricate stitching details and the texture of the material. Soft studio lighting enhances the natural grain of the leather. The background is pure white. The image conveys quality and craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuColA1NhHT8Tq0b_0zm5AUbTQla1AfZLjkrplFSyMIcW4puuELBYQuHPNycXljmZLrZdmSmrfRN36F6Kk2azWdGBLN3tGo69hY9gghWf1uXKTboF_BrlP0K3zghAR9TEwUMclibl3-H-sgnGmk2K5eZrVds5bWflJSxkOHKG5BUy_lJI3A94iWJBPyeO-gQCciXX-20KHE_LO_RlQoiu2fbru0oj7ptPkzf1wmi0a4NiZoafTHxYaghMA"/>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Thumbnail 2" class="w-full h-full object-cover mix-blend-multiply" data-alt="An angled shot of the premium leather boot, showcasing its profile and the rugged design of the outsole. The boot is well-lit against a clean white backdrop, emphasizing its modern silhouette and robust construction. The mood is functional yet stylish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFgxSuqu3FdvptrJx5cPvkpvSp28Xc-n-g3nbAhB-sz9lAQ8ZzjjPBCLM6op1maL_6NOji17Xpi6sZSdLf65obfLNXEs21NZgk1ohy2IGUzGNafoR915MfamDbWs7tI2RZZgAq_y7qUEKGL2UVf5M3HPCNQd0fHwSDTdt61rTMlubfhgYr_XnnbOiyhWOvnshrKVlidw5RYahiZMYhJZpEqmaHzEg54eIgtLID7KZsDTVzfQEuYHl1A"/>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Thumbnail 3" class="w-full h-full object-cover mix-blend-multiply" data-alt="A top-down view of the premium leather boot, highlighting the lacing system and the interior lining. The lighting is crisp, bringing out the subtle details of the hardware. The setting is minimal and clean, focusing on the product's design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9lQCs0w3zc8-IlNNqJZA_n2ZaQDlhVQRaieazNt7NuoOQWdDRgTLwAr4JDJS9GpV2LkDD1eCUurAY2TEPSssb3ZCBE11x8r7vhgzAtTSLN9xnOw53BhV2Y-bGfca02q5cs4Sui-KcP-_3jkWTRD_RA_RCD8fyyAEtUt05sLjNFJ-gOY72g03KqueXvxnF3DAHWZNdOJ88aTEdUtknJ1Wk91aTbsd2WFSxEFP_qtJyRFZX17r_2N_4iQ"/>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity relative">
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">play_circle</span>
+</div>
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="A lifestyle shot showing a model wearing the premium leather boots walking on a city street. The focus is on the boots in action, blending urban style with practicality. The lighting is natural and dynamic, capturing a modern, on-the-go aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaKBt-DnZcOfr1w98djhBTLR-b0zOqMA7l63JiETM_1v1G8tFp0Udk_JvzsALUlpmBmO4ne0mz0mjV9h5kKD3CUFWtChXwB9jCR_ui1LWtstEacStDXOds2jVR5tsWDh5JioAEjS8tGdQAlM-x1N5rPU25LhqNpXVYrwsO3NHTouTqqyhb1tpfQkDm5Ek2tSRGR-Wd57T3mzTUAK1kzCsS5HDj46gcrfPuy9wlrYhXmviSPgBL9b9PiQ"/>
+</div>
+</div>
+</div>
+<!-- Product Info -->
+<div class="flex flex-col">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Urban Explorer Boot</h1>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6">Article No. LX-8924</p>
+<div class="font-price-display text-price-display text-[#ea580c] mb-8">
+                    $245.00
+                </div>
+<!-- Colors -->
+<div class="mb-8">
+<h3 class="font-label-lg text-label-lg mb-4 text-on-surface">Color: <span class="text-on-surface-variant font-normal">Midnight Onyx</span></h3>
+<div class="flex space-x-3">
+<button aria-label="Select Midnight Onyx" class="w-12 h-12 rounded-full border-2 border-primary bg-black p-1 focus:outline-none">
+<div class="w-full h-full rounded-full bg-[#1a1c1c]"></div>
+</button>
+<button aria-label="Select Desert Sand" class="w-12 h-12 rounded-full border border-outline-variant bg-transparent p-1 focus:outline-none hover:border-primary transition-colors">
+<div class="w-full h-full rounded-full bg-[#d2b48c]"></div>
+</button>
+<button aria-label="Select Olive Drab" class="w-12 h-12 rounded-full border border-outline-variant bg-transparent p-1 focus:outline-none hover:border-primary transition-colors">
+<div class="w-full h-full rounded-full bg-[#556b2f]"></div>
+</button>
+</div>
+</div>
+<!-- Sizes -->
+<div class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-lg text-label-lg text-on-surface">Select Size (US)</h3>
+<a class="text-on-surface-variant underline text-sm hover:text-primary" href="#">Size Guide</a>
+</div>
+<div class="grid grid-cols-4 md:grid-cols-5 gap-3">
+<button class="h-12 border border-outline-variant rounded-lg flex items-center justify-center font-body-md text-on-surface hover:border-primary transition-colors">7</button>
+<button class="h-12 border border-outline-variant rounded-lg flex items-center justify-center font-body-md text-on-surface hover:border-primary transition-colors">8</button>
+<button class="h-12 border border-outline-variant rounded-lg flex items-center justify-center font-body-md text-on-surface hover:border-primary transition-colors">8.5</button>
+<button class="h-12 border-2 border-primary bg-surface-container rounded-lg flex items-center justify-center font-body-md text-primary font-medium">9</button>
+<button class="h-12 border border-outline-variant rounded-lg flex items-center justify-center font-body-md text-on-surface hover:border-primary transition-colors">9.5</button>
+<button class="h-12 border border-outline-variant rounded-lg flex items-center justify-center font-body-md text-on-surface hover:border-primary transition-colors">10</button>
+<button class="h-12 border border-outline-variant rounded-lg flex items-center justify-center font-body-md text-on-surface hover:border-primary transition-colors">11</button>
+<button class="h-12 border border-outline-variant bg-surface-container-low text-outline rounded-lg flex items-center justify-center font-body-md cursor-not-allowed line-through">12</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col space-y-4 mb-12">
+<button class="w-full bg-[#1e3a8a] text-white font-label-lg text-label-lg py-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-[#1e3a8a]/90 transition-colors shadow-lg shadow-[#1e3a8a]/20 min-h-[48px]">
+<span class="material-symbols-outlined text-[#ea580c]" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span>Available in Store</span>
+</button>
+<div class="grid grid-cols-2 gap-4">
+<button class="w-full bg-white border border-[#1e3a8a] text-[#1e3a8a] font-label-lg text-label-lg py-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-surface-container-low transition-colors min-h-[48px]">
+<span class="material-symbols-outlined">favorite</span>
+<span>Add to Wishlist</span>
+</button>
+<button class="w-full bg-white border border-[#1e3a8a] text-[#1e3a8a] font-label-lg text-label-lg py-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-surface-container-low transition-colors min-h-[48px]">
+<span class="material-symbols-outlined">share</span>
+<span>Share</span>
+</button>
+</div>
+</div>
+<!-- Product Details Accordion -->
+<div class="border-t border-outline-variant divide-y divide-outline-variant">
+<div class="py-6">
+<button class="w-full flex justify-between items-center focus:outline-none group">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-primary">Description</h3>
+<span class="material-symbols-outlined transform transition-transform group-hover:text-primary">expand_more</span>
+</button>
+<div class="mt-4 text-on-surface-variant font-body-md text-body-md">
+                            Engineered for the modern commuter, the Urban Explorer Boot seamlessly blends rugged durability with sleek, minimalist aesthetics. Crafted from premium full-grain leather, it features a bespoke comfort insole designed to support you through long days on your feet.
+                        </div>
+</div>
+<div class="py-6">
+<button class="w-full flex justify-between items-center focus:outline-none group">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-primary">Features</h3>
+<span class="material-symbols-outlined transform transition-transform group-hover:text-primary">expand_more</span>
+</button>
+<ul class="mt-4 space-y-3 text-on-surface-variant font-body-md text-body-md">
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline">done</span>
+<span>Advanced Comfort Midsole</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline">done</span>
+<span>Anti-slip Rubber Outsole</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline">done</span>
+<span>Water-Resistant Treatment</span>
+</li>
+</ul>
+</div>
+<div class="py-6">
+<button class="w-full flex justify-between items-center focus:outline-none group">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-primary">Care Instructions</h3>
+<span class="material-symbols-outlined transform transition-transform group-hover:text-primary">expand_more</span>
+</button>
+<div class="mt-4 text-on-surface-variant font-body-md text-body-md">
+                            Wipe clean with a damp cloth. For tougher stains, use a specialized leather cleaner. Apply a neutral leather conditioner every few months to maintain suppleness and prevent cracking. Air dry away from direct heat sources.
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Products -->
+<section class="mt-32">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary text-center mb-12">You May Also Like</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container rounded-2xl overflow-hidden mb-4 relative shadow-sm transition-all duration-300 group-hover:shadow-lg group-hover:scale-[1.02]">
+<img alt="Sneaker" class="w-full h-full object-cover mix-blend-multiply" data-alt="A clean, minimalist product shot of a low-top leather sneaker in white. The lighting is bright and airy, highlighting the smooth texture of the leather. The background is a soft, off-white studio setting, creating a premium and modern look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRXCdiQzTH5_jgodI-bPM-6TeW_NGS_k_iJvt722cWZXM3Q_g561k8PHoNY_SWCv_7synATGYFkU526OdQ3DX5in3reKHjLnuC8mmI4vZTLl2cquy5ulmjxlRk0PHL_LU7rpczKkOslMwpRj2g7PcrnBakz3ZDvHly_B1zqLh6KI_pNOZR9H3hKcrh-VvGb1mamq0FeigA6wUdUvjQnUmrLX8F-KlMm2PGV6D96MaMfyjvvq1jTytQmg"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary mb-1">City Walker Low</h3>
+<p class="font-price-display text-price-display text-[#ea580c]">$185.00</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container rounded-2xl overflow-hidden mb-4 relative shadow-sm transition-all duration-300 group-hover:shadow-lg group-hover:scale-[1.02]">
+<img alt="Chelsea Boot" class="w-full h-full object-cover mix-blend-multiply" data-alt="A professional product shot of a sleek Chelsea boot in dark brown suede. The lighting emphasizes the soft nap of the suede and the elegant profile of the boot. The background is crisp white, ensuring a focused and high-end presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD3KKSEbnByLPNo8LOMb2Kza8PY8kFX5uvOVTpeHlTYK3HGl5suRwvvjEThuuJUMcFSod6X9uOGAe977RvQGX1_Fxc2Uc1XIQVlprZ-VRTnk9M-UXsVvxpudsW8KW11GkYl_oOxciTYbgPOHeAU5k9jkIK-F68IU59FhfpFgzpNUBzU7wqPNVL8Rfvh67XPUN_fg3W6O3tu_lAAG1EU-IDqXGP_9I0EOmF7BDLWaoRbvp_yDYtKpup6A"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary mb-1">Classic Chelsea</h3>
+<p class="font-price-display text-price-display text-[#ea580c]">$210.00</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container rounded-2xl overflow-hidden mb-4 relative shadow-sm transition-all duration-300 group-hover:shadow-lg group-hover:scale-[1.02]">
+<img alt="Chukka Boot" class="w-full h-full object-cover mix-blend-multiply" data-alt="A high-quality product image of a rugged chukka boot in tan nubuck. The lighting highlights the matte finish of the material and the sturdy stitching details. Set against a pure white background for a modern, clean retail aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfo4ovHmqDpZpOUnqq8bO6BlKWs7QifaboXjmVHkFDUpwp_8ehJ6b6ICRgbuGO3Lb7G6sI76hkv_NOPokScuHat5hmDvkwxYQAl49Gsp4RIKGpYUtGQZ2NKpN43wzSjM_IgPTS5Tev321BhdKaPr_rkGfkpBOvhnlyUfVQ_jmg2iO7JC78GJedtvfKYDaQL8wNq5cF40vIUIKqfYo-PU-Y9sks1bWsxlbtzplHeQ4298RiqBZukATYmg"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary mb-1">Weekend Chukka</h3>
+<p class="font-price-display text-price-display text-[#ea580c]">$195.00</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer hidden md:block">
+<div class="aspect-[4/5] bg-surface-container rounded-2xl overflow-hidden mb-4 relative shadow-sm transition-all duration-300 group-hover:shadow-lg group-hover:scale-[1.02]">
+<img alt="Trail Shoe" class="w-full h-full object-cover mix-blend-multiply" data-alt="A detailed studio shot of a technical hiking-inspired lifestyle shoe in olive green. The lighting brings out the textures of the mesh and suede panels. The bright white background provides high contrast, emphasizing a premium utilitarian style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzTaI-uf7L_VsvD7ZUQbj9cMIpEey-VF-OdTDoNT0P1Na8WpFxfAXoGomziU0IeaEW-TIJLQecdH4LQjyQ0THbZgZtbWYfRPZUxWh85IL_Mc7MaIOSarYMcGpZMnqjRt7BQdu68QyMpYSOWtMH5wKQb21trM98C0HrB1ZVX8u8RD2Gs4ksHhgH0bAR9JUuvurjT1x_kVggZ8Af89MlZ1FKwV72LPd1HP4w_MRID0soWqOdN34xi4HgZQ"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary mb-1">Trail Blazer</h3>
+<p class="font-price-display text-price-display text-[#ea580c]">$165.00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-surface dark:bg-tertiary full-width mt-20 w-full py-16 px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto text-on-primary dark:text-on-tertiary font-body-md text-body-md">
+<div class="col-span-1 md:col-span-1">
+<div class="text-headline-md font-headline-md text-white mb-6">LUXE STEP</div>
+<p class="text-outline-variant mb-4">Elevating everyday movement with uncompromising quality.</p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Shop</h4>
+<ul class="space-y-2">
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Men's</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Women's</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Accessories</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">New Arrivals</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Support</h4>
+<ul class="space-y-2">
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Returns</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors" href="#">Store Locator</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Newsletter</h4>
+<p class="text-outline-variant mb-4">Subscribe for updates and exclusive offers.</p>
+<div class="flex">
+<input class="bg-surface-tint text-white px-4 py-2 rounded-l-lg w-full border-none focus:ring-0" placeholder="Email address" type="email"/>
+<button class="bg-white text-on-surface px-4 py-2 rounded-r-lg font-bold">Join</button>
+</div>
+</div>
+<div class="col-span-1 md:col-span-4 text-center text-outline-variant mt-12 pt-8 border-t border-surface-tint">
+            © 2024 Luxe Step. All rights reserved.
+        </div>
+</footer>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 md:hidden bg-surface dark:bg-on-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors font-label-lg-mobile text-label-lg-mobile" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl p-2 hover:bg-surface-container-high transition-colors font-label-lg-mobile text-label-lg-mobile scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">category</span>
+<span>Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors font-label-lg-mobile text-label-lg-mobile" href="#">
+<span class="material-symbols-outlined mb-1">favorite</span>
+<span>Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors font-label-lg-mobile text-label-lg-mobile" href="#">
+<span class="material-symbols-outlined mb-1">chat</span>
+<span>Contact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high transition-colors font-label-lg-mobile text-label-lg-mobile" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

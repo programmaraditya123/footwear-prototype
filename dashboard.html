@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Analytics - Luxe Step Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container-high": "#e6e8ea",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "secondary": "#5d5f5f",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#98805d",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "surface-container-low": "#f2f4f6",
+                        "surface": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-container": "#271901",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#dfe0e0",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#131b2e",
+                        "on-secondary-container": "#616363",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#454747",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "price-display": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-md-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+                        "price-display": ["24px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .ambient-shadow { box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05); }
+        .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 15px 45px -10px rgba(0, 0, 0, 0.08); }
+        .transition-all-custom { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest shadow-sm z-40 flex flex-col p-4 gap-2 border-r border-surface-container">
+<div class="mb-8 px-4 py-2">
+<h1 class="font-display-lg text-[24px] font-bold text-primary">Luxe Step</h1>
+<p class="font-body-md text-on-surface-variant text-[14px]">Admin Panel</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-secondary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-lg text-label-lg">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-lg text-label-lg">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-lg text-label-lg">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors scale-98 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+<div class="mt-auto pt-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+                Add Product
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 z-30 w-full flex justify-between items-center h-20 px-8 bg-surface/80 backdrop-blur-md">
+<div class="flex items-center">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Customer Analytics</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full font-body-md text-[14px] focus:ring-2 focus:ring-primary w-64 transition-all-custom" placeholder="Search analytics..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-surface-variant ml-2">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a business administrator in a modern office setting. The lighting is bright and even, highlighting a confident expression. The background is slightly blurred to keep focus on the subject. High quality, crisp details, natural skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6_pGAXO_LJtxZy6UJRgN2FOS8uUg5_jeWQmQP5cVYiBY2S4P8yJpY0eBVvJweKrxuHZvhADleYxGL0PNoHVVgVws8_yA3KfWShVwYc8BKEFMD9YhB8bB2eMr5HSjKIVMMLIuCqUjWaS8gd3LGbvnPWHG8OIgEGAwqxci8stITetc2mEAhZuTE50YTak44vmxr72BpF9fuR6FHsjjAkxw2CtZA8ipm9qi9WuMyBwttoYdePCrDDHD7Q"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 p-8 pt-4 pb-24 overflow-y-auto">
+<div class="max-w-[container-max] mx-auto space-y-8">
+<!-- Date Range & Actions -->
+<div class="flex justify-between items-end">
+<div>
+<p class="font-body-md text-on-surface-variant text-[14px] mb-1">Showing data for</p>
+<div class="flex items-center gap-2 text-primary font-bold">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-lg text-label-lg">Last 30 Days</span>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-on-surface hover:bg-surface-container-low transition-colors font-label-lg text-[14px]">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export Report
+                    </button>
+</div>
+<!-- Overview Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow hover-lift transition-all-custom border border-surface-container">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed/20 rounded-lg text-on-primary-fixed">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div class="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                12.5%
+                            </div>
+</div>
+<h3 class="font-body-md text-on-surface-variant text-[14px] mb-1">Total Visitors</h3>
+<p class="font-price-display text-price-display text-primary">24,592</p>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow hover-lift transition-all-custom border border-surface-container">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed/20 rounded-lg text-on-primary-fixed">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+</div>
+<div class="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                3.2%
+                            </div>
+</div>
+<h3 class="font-body-md text-on-surface-variant text-[14px] mb-1">Conversion Rate</h3>
+<p class="font-price-display text-price-display text-primary">4.8%</p>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow hover-lift transition-all-custom border border-surface-container">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed/20 rounded-lg text-on-primary-fixed">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                8.1%
+                            </div>
+</div>
+<h3 class="font-body-md text-on-surface-variant text-[14px] mb-1">Avg. Order Value</h3>
+<p class="font-price-display text-price-display text-primary">$342.50</p>
+</div>
+<!-- Metric Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow hover-lift transition-all-custom border border-surface-container">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed/20 rounded-lg text-on-primary-fixed">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div class="flex items-center gap-1 text-red-600 bg-red-50 px-2 py-1 rounded-full text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                                1.4%
+                            </div>
+</div>
+<h3 class="font-body-md text-on-surface-variant text-[14px] mb-1">Customer Retention</h3>
+<p class="font-price-display text-price-display text-primary">62.3%</p>
+</div>
+</div>
+<!-- Bento Grid Layout for Charts & Insights -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Chart (Spans 2 columns) -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-surface-container">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-lg text-label-lg text-primary">Traffic vs. Sales</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-[12px] text-on-surface-variant">Visitors</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="text-[12px] text-on-surface-variant">Sales</span>
+</div>
+</div>
+</div>
+<!-- Faux Chart Area -->
+<div class="h-64 w-full relative flex items-end gap-2 pt-10">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-[10px] text-on-surface-variant pb-6">
+<span>5k</span>
+<span>4k</span>
+<span>3k</span>
+<span>2k</span>
+<span>1k</span>
+<span>0</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute left-6 right-0 top-0 h-full flex flex-col justify-between pb-6 z-0">
+<div class="w-full border-b border-surface-container border-dashed"></div>
+<div class="w-full border-b border-surface-container border-dashed"></div>
+<div class="w-full border-b border-surface-container border-dashed"></div>
+<div class="w-full border-b border-surface-container border-dashed"></div>
+<div class="w-full border-b border-surface-container border-dashed"></div>
+<div class="w-full border-b border-surface-container"></div>
+</div>
+<!-- Chart Bars (Representative) -->
+<div class="flex-1 flex items-end justify-around h-full pb-6 z-10 pl-6">
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[40%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[60%]"></div>
+</div>
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[55%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[40%]"></div>
+</div>
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[30%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[80%]"></div>
+</div>
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[70%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[30%]"></div>
+</div>
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[65%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[50%]"></div>
+</div>
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[90%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[70%]"></div>
+</div>
+<div class="w-full mx-1 bg-primary/20 rounded-t-sm h-[85%] relative group">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim rounded-t-sm h-[65%]"></div>
+</div>
+</div>
+<!-- X-axis labels -->
+<div class="absolute bottom-0 left-6 right-0 flex justify-around text-[10px] text-on-surface-variant pt-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+<!-- Demographics & Insights -->
+<div class="flex flex-col gap-6">
+<!-- Demographics Donut -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-surface-container flex-1">
+<h3 class="font-label-lg text-label-lg text-primary mb-6">Customer Segments</h3>
+<div class="flex items-center justify-center mb-6">
+<div class="w-32 h-32 rounded-full border-[16px] border-primary relative flex items-center justify-center">
+<!-- Faux Donut Chart Segments via borders -->
+<div class="absolute inset-[-16px] rounded-full border-[16px] border-tertiary-fixed-dim border-l-transparent border-t-transparent border-r-transparent transform rotate-45"></div>
+<div class="text-center">
+<span class="block font-bold text-primary text-[20px]">68%</span>
+<span class="block text-[10px] text-on-surface-variant">Returning</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-[14px]">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-on-surface">Returning</span>
+</div>
+<span class="font-bold">68%</span>
+</div>
+<div class="flex justify-between items-center text-[14px]">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="text-on-surface">New</span>
+</div>
+<span class="font-bold">32%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Categories & Quick Insights -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Top Categories -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-surface-container">
+<h3 class="font-label-lg text-label-lg text-primary mb-6">Top Performing Categories</h3>
+<div class="space-y-6">
+<!-- Category Item 1 -->
+<div>
+<div class="flex justify-between text-[14px] mb-2">
+<span class="font-bold text-on-surface">Men's Formal</span>
+<span class="text-on-surface-variant">42% of Sales</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- Category Item 2 -->
+<div>
+<div class="flex justify-between text-[14px] mb-2">
+<span class="font-bold text-on-surface">Women's Casual</span>
+<span class="text-on-surface-variant">35% of Sales</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Category Item 3 -->
+<div>
+<div class="flex justify-between text-[14px] mb-2">
+<span class="font-bold text-on-surface">Accessories</span>
+<span class="text-on-surface-variant">15% of Sales</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-tertiary-fixed-dim h-2 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<!-- Category Item 4 -->
+<div>
+<div class="flex justify-between text-[14px] mb-2">
+<span class="font-bold text-on-surface">Sport & Active</span>
+<span class="text-on-surface-variant">8% of Sales</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-surface-variant h-2 rounded-full" style="width: 8%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Insights List -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-surface-container">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-lg text-label-lg text-primary">Quick Insights</h3>
+<span class="material-symbols-outlined text-tertiary-fixed-dim">auto_awesome</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 rounded-lg bg-surface-bright border border-surface-container hover:bg-surface-container-low transition-colors">
+<div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<h4 class="font-bold text-[14px] text-on-surface">Oxford Noir is Trending</h4>
+<p class="text-[13px] text-on-surface-variant mt-1">Sales for 'Oxford Noir' in Men's Formal have increased by 24% this week. Consider increasing inventory.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-lg bg-surface-bright border border-surface-container hover:bg-surface-container-low transition-colors">
+<div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">event</span>
+</div>
+<div>
+<h4 class="font-bold text-[14px] text-on-surface">Peak Traffic on Saturdays</h4>
+<p class="text-[13px] text-on-surface-variant mt-1">Historically, Saturdays between 2 PM and 5 PM see the highest visitor count. Optimize ad spend for this window.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-lg bg-surface-bright border border-surface-container hover:bg-surface-container-low transition-colors">
+<div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<h4 class="font-bold text-[14px] text-on-surface">Cart Abandonment Alert</h4>
+<p class="text-[13px] text-on-surface-variant mt-1">The 'Chelsea Boot' product page has a 15% higher bounce rate than average. Review page performance and imagery.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

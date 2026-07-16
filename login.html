@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Luxe Step</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#271901",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-tertiary-container": "#98805d",
+                        "on-surface-variant": "#45464d",
+                        "surface-tint": "#565e74",
+                        "on-surface": "#191c1e",
+                        "tertiary": "#000000",
+                        "background": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#76777d",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-container": "#dfe0e0",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eceef0",
+                        "primary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-secondary-container": "#616363",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#3f465c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "price-display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "price-display": ["24px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+<main class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-[0_24px_40px_-12px_rgba(19,27,46,0.05)] p-8 md:p-12 border border-surface-variant flex flex-col gap-10">
+<!-- Header Section -->
+<div class="flex flex-col items-center gap-4 text-center">
+<h1 class="font-display-lg text-display-lg md:font-display-lg md:text-display-lg font-bold text-primary tracking-tight">
+                LUXE STEP
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Sign in to access your orders and saved items.
+            </p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- Email / Phone Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="identifier">
+                    Phone Number or Email
+                </label>
+<input class="w-full bg-surface-container p-4 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline border-none focus:ring-2 focus:ring-primary-container outline-none transition-shadow" id="identifier" name="identifier" placeholder="Enter your phone or email" required="" type="text"/>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="password">
+                    Password
+                </label>
+<input class="w-full bg-surface-container p-4 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline border-none focus:ring-2 focus:ring-primary-container outline-none transition-shadow" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+</div>
+<!-- Form Actions Row -->
+<div class="flex items-center justify-between pt-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-primary-container bg-surface-container transition-colors cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">
+                        Remember Me
+                    </span>
+</label>
+<a class="font-label-lg text-label-lg text-primary-container hover:opacity-80 transition-opacity underline decoration-transparent hover:decoration-primary-container underline-offset-4" href="#">
+                    Forgot Password?
+                </a>
+</div>
+<!-- Submit Button -->
+<button class="mt-4 w-full bg-primary-container text-on-primary py-4 px-8 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-md" type="submit">
+                Login
+            </button>
+</form>
+<!-- Footer Link -->
+<div class="text-center mt-2 border-t border-surface-variant pt-8">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                New to Luxe Step? 
+                <a class="font-label-lg text-label-lg text-primary-container ml-1 hover:underline underline-offset-4" href="/signup.html">
+                    Create Account
+                </a>
+</p>
+</div>
+</main>
+</body></html>

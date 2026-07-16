@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxe Step - Every Step Starts Here</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#000000",
+                      "on-surface": "#191c1e",
+                      "outline": "#76777d",
+                      "on-surface-variant": "#45464d",
+                      "secondary-container": "#dfe0e0",
+                      "primary-fixed": "#dae2fd",
+                      "surface-dim": "#d8dadc",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline-variant": "#c6c6cd",
+                      "error": "#ba1a1a",
+                      "primary": "#000000",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-container": "#eceef0",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#565e74",
+                      "tertiary-fixed": "#fcdeb5",
+                      "tertiary-container": "#271901",
+                      "secondary": "#5d5f5f",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-secondary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-surface": "#2d3133",
+                      "surface": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1e",
+                      "primary-container": "#131b2e",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#bec6e0",
+                      "on-tertiary-fixed": "#271901",
+                      "on-tertiary-container": "#98805d",
+                      "on-secondary-container": "#616363",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "background": "#f7f9fb",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-low": "#f2f4f6",
+                      "on-error": "#ffffff",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "primary-fixed-dim": "#bec6e0",
+                      "surface-container-high": "#e6e8ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "touch-target-min": "48px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "price-display": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-md-mobile": ["Inter"],
+                      "label-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                      "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                      "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="hidden md:flex bg-surface text-primary font-label-lg text-label-lg docked full-width top-0 sticky z-50 shadow-sm shadow-[rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-20">
+<div class="text-headline-md font-headline-md font-bold text-primary tracking-tight">LUXE STEP</div>
+<ul class="flex space-x-gutter">
+<li><a class="text-primary border-b-2 border-primary pb-1" href="#">Home</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/shop.html">Shop</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/about.html">About</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/wishlist.html">Wishlist</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="/contact.html">Contact</a></li>
+</ul>
+<div class="flex items-center space-x-base">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer hover:opacity-80 transition-opacity" data-icon="search">search</span>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full hover:opacity-80 transition-opacity font-label-lg text-label-lg min-h-touch-target-min flex items-center justify-center"><a href="/login.html">Login</a></button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full hover:opacity-80 transition-opacity font-label-lg text-label-lg min-h-touch-target-min flex items-center justify-center"><a href="/admin.html">Admin</a></button>
+
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative w-full h-[819px] min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-low mb-24">
+<img class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="A cinematic, wide-angle shot of a sleek, modern footwear showroom bathed in soft, natural morning light. High-key white environment with subtle shadows. Premium, minimalist aesthetic highlighting the clean lines of the space. Large floor-to-ceiling windows cast gentle reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZqvh6CN_bDRX30oT_vEW_XNCWLjb93fSgr6YXi1juTc-mSWAOK-hYgUn8cKPeunEMbA2QUInNd7xzbJvR6MbJc5X6tFTm2VSdOfXhDmcgZAVeJcRHrBR7YB0Wc5vhICbp8RaFlvW4g8cJjD3jwALmZPLlEPmYcjV4-TL6XDqkxqt2bw0sZQAsWG-JUg6hu-KQO0gjrGQabTKSDhluts0JhfvGnBKutQ13IZF-Kcelxwp3AbtF4ZsICg"/>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-6">Every Step Starts Here</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">Thousands of footwear designs for every member of your family. Discover the perfect blend of comfort and luxury.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-gutter">
+<button class="w-full sm:w-auto bg-primary text-on-primary font-label-lg text-label-lg px-8 py-4 rounded-full min-h-touch-target-min hover:scale-105 transition-transform duration-200 shadow-lg shadow-primary/20">Browse Collection</button>
+<button class="w-full sm:w-auto bg-surface text-primary border border-outline font-label-lg text-label-lg px-8 py-4 rounded-full min-h-touch-target-min hover:bg-surface-container transition-colors duration-200">Visit Store</button>
+</div>
+</div>
+</section>
+<!-- Featured Categories -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
+<h2 class="font-headline-md text-headline-md text-primary mb-12 tracking-tight">Shop by Category</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Category 1 -->
+<div class="group relative rounded-2xl overflow-hidden cursor-pointer h-96 shadow-sm hover:shadow-lg transition-shadow duration-300">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of premium men's leather dress shoes on a clean, modern white pedestal. Soft studio lighting highlighting the texture and craftsmanship. Minimalist, high-contrast black and white aesthetic with subtle gray shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVWyryLDg-YzEcUdGvPAvbkqlRoNrQI0Mj51ep_yoenaJnHnvZzpSygzOByP2bpyj-WzSLny48Aym7fIByWuUs92Np9q9_0tqt93b4CLNRYesv0NoIChiGco25fV38r00dHuJaKFWACmmtVTS9cBzYA2zGvCwsMlzOnXFYXwSM6OdgSSCnUh6IbZvSMHrOUjzIhGByIWQKKRwqyf3ALdiJiEjLst5ub2pV1hx__HH0zqWR5vkBmRWqKg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-white mb-2">Men</h3>
+<span class="text-white/80 font-body-md text-body-md flex items-center">Explore <span class="material-symbols-outlined ml-1 text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="group relative rounded-2xl overflow-hidden cursor-pointer h-96 shadow-sm hover:shadow-lg transition-shadow duration-300">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Elegant women's high heels resting on a pristine white marble surface. Bright, airy lighting creating soft reflections. Modern fashion photography style, emphasizing sleek lines and premium materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB67S_q4WPKL545OuieQ2GBbquUMdGWLs2NNlEXrqvVo8lklivUaDxs3hJT5ND9qCEmtL6V_5CgYFHU8bAJYOnJccsQIQww4S8lXTLTjWGK2zvXp-LuuAmUQkuQF-lmCaQB6d3uWDTkTHWOnCvOsPadEw2hZZHyFUOr1EpkiJ-he6ByHAJArLzLC4pcQP0xdq0LGZhPD68lNURqNcB6v5EKmaaMsv8CPNSzhgPZ58Fki97V-PRRi-5xQQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-white mb-2">Women</h3>
+<span class="text-white/80 font-body-md text-body-md flex items-center">Explore <span class="material-symbols-outlined ml-1 text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="group relative rounded-2xl overflow-hidden cursor-pointer h-96 shadow-sm hover:shadow-lg transition-shadow duration-300">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dynamic shot of colorful, high-performance running sneakers mid-stride against a stark white background. High-speed photography capturing motion and energy. Crisp lighting emphasizing the athletic design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvo9fNmMQB5RIkd13Eu7GXojv5V7hqWPn3uOIWNItKCrYEeIpaCj884w-AEiQm-P2V3jVkozwVknVYUsfmcVERfOrqYnDTSYsON_Gdzrk07yn5-OrrcrheMauLaET93dkgvL3H_t1heff9HaW5nkN3fdLWsTF7nRZGRd3lOz9mis3DUbc9e7H6TMT6f8QtWYe9eB0NS7s42UJreojWL51F3Zc6hJSLRGT2Bjebr_lQmfl9UI_HWCE9zA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-white mb-2">Sports</h3>
+<span class="text-white/80 font-body-md text-body-md flex items-center">Explore <span class="material-symbols-outlined ml-1 text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="group relative rounded-2xl overflow-hidden cursor-pointer h-96 shadow-sm hover:shadow-lg transition-shadow duration-300 lg:col-span-1 md:col-span-2">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Playful yet premium arrangement of children's lifestyle sneakers on soft, geometric white shapes. Bright, cheerful lighting with soft pastel accents in the background. Modern, clean aesthetic suitable for a high-end catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbpVkTobjN0LqTOI1dcemLOtParIqx5OmJmpnhDuyRX6iGk2vOFJZDz4zNpakmbw6kJdEHWsVytWcQMBbcy6WlYP_qhPXj2Lg405HWK6NKRIHxke5uQqTAWiCclwdFQ1YQvRGVsqR1MeoSQKFFD53PtdgXC9dufgJkur80J73TDLdbHzZ1yav-F5f1dIpfrUE3H_cw80SfDn05S9vB0KPaiYaY0aycvMBX4OmRRWF8q5CA2gyi7Gh5hg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="font-headline-md-mobile text-headline-md-mobile text-white mb-2">Kids</h3>
+<span class="text-white/80 font-body-md text-body-md flex items-center">Explore <span class="material-symbols-outlined ml-1 text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface text-primary font-label-lg-mobile text-label-lg-mobile fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] pb-6">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl p-2 min-w-[48px] min-h-[48px] scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-xs font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 min-w-[48px] min-h-[48px] rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="category">category</span>
+<span class="text-xs">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 min-w-[48px] min-h-[48px] rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="favorite">favorite</span>
+<span class="text-xs">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 min-w-[48px] min-h-[48px] rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="chat">chat</span>
+<span class="text-xs">Contact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 min-w-[48px] min-h-[48px] rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-xs">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-on-surface w-full py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto mt-20 mb-20 md:mb-0">
+<div class="col-span-1 md:col-span-2">
+<h2 class="text-headline-md font-headline-md text-white mb-6">LUXE STEP</h2>
+<p class="text-outline-variant font-body-md text-body-md mb-8 max-w-sm">Elevating your every step with premium footwear designed for modern life.</p>
+<p class="text-outline-variant font-body-md text-body-md text-sm">© 2024 Luxe Step. All rights reserved.</p>
+</div>
+<div class="col-span-1">
+<h3 class="text-on-primary font-label-lg text-label-lg mb-6">Company</h3>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">Store Locator</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">Careers</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">About Us</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h3 class="text-on-primary font-label-lg text-label-lg mb-6">Support</h3>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">Returns</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">Privacy Policy</a></li>
+<li><a class="text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</footer>
+</body></html>

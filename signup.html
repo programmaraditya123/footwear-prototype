@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxe Step - Create Account</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#271901",
+                      "on-secondary-fixed-variant": "#454747",
+                      "surface": "#f7f9fb",
+                      "on-error": "#ffffff",
+                      "on-background": "#191c1e",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-tertiary-container": "#98805d",
+                      "on-surface-variant": "#45464d",
+                      "surface-tint": "#565e74",
+                      "on-surface": "#191c1e",
+                      "tertiary": "#000000",
+                      "background": "#f7f9fb",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#76777d",
+                      "primary-container": "#131b2e",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "secondary-container": "#dfe0e0",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#7c839b",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#eceef0",
+                      "primary": "#000000",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#fcdeb5",
+                      "on-secondary-container": "#616363",
+                      "on-tertiary-fixed": "#271901",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-high": "#e6e8ea",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "inverse-primary": "#bec6e0",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "outline-variant": "#c6c6cd",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary": "#5d5f5f",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "surface-dim": "#d8dadc",
+                      "on-primary-fixed-variant": "#3f465c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "touch-target-min": "48px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "label-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "price-display": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                      "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .input-floating:focus-within label,
+        .input-floating input:not(:placeholder-shown) + label {
+            transform: translateY(-50%) scale(0.85);
+            top: 0;
+            background-color: theme('colors.surface');
+            padding: 0 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation omitted per logic rules: Linear/Transactional Sign-up screen -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto relative overflow-hidden">
+<!-- Background Decorative Element -->
+<div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-surface-container-high opacity-50 blur-[120px] -z-10"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-surface-variant opacity-30 blur-[100px] -z-10"></div>
+<div class="w-full max-w-[520px] bg-surface-container-lowest rounded-xl shadow-[0_24px_40px_-12px_rgba(19,27,46,0.05)] border border-surface-container overflow-hidden z-10 animate-fade-in-up">
+<!-- Header Section -->
+<div class="px-8 pt-10 pb-6 text-center">
+<a class="inline-block mb-6" href="/">
+<span class="font-headline-md text-headline-md font-black text-primary tracking-tight">LUXE STEP</span>
+</a>
+<h1 class="font-headline-md text-headline-md md:font-display-lg md:text-display-lg mb-2">Create Account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Join the exclusive community of premium footwear.</p>
+</div>
+<!-- Form Section -->
+<div class="px-8 pb-10">
+<form action="#" class="space-y-6" method="POST">
+<div class="space-y-4">
+<!-- Full Name -->
+<div class="relative group">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="fullName">Full Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline-variant group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-primary focus:border-primary focus:bg-surface-container-lowest transition-all" id="fullName" name="fullName" placeholder="Jane Doe" required="" type="text"/>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="relative group">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="phone">Phone Number</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline-variant group-focus-within:text-primary transition-colors">call</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-primary focus:border-primary focus:bg-surface-container-lowest transition-all" id="phone" name="phone" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<!-- Email -->
+<div class="relative group">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="email">Email Address</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline-variant group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-primary focus:border-primary focus:bg-surface-container-lowest transition-all" id="email" name="email" placeholder="jane@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="relative group">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="password">Password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full h-[56px] pl-12 pr-12 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-primary focus:border-primary focus:bg-surface-container-lowest transition-all" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 text-outline-variant hover:text-on-surface focus:outline-none flex items-center justify-center" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full min-h-[56px] bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-inverse-surface hover:shadow-lg transition-all active:scale-[0.98]" type="submit">
+<span>Create Account</span>
+<span class="material-symbols-outlined text-[#ff6b00]" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<div class="text-center mt-6">
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+                            Already have an account? 
+                            <a class="font-label-lg text-label-lg text-primary underline hover:text-outline-variant transition-colors" href="/login.html">Log in here</a>
+</p>
+</div>
+</form>
+</div>
+<!-- Footer Links -->
+<div class="bg-surface-container-low border-t border-surface-container px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-body-md text-on-surface-variant">
+<span class="text-center md:text-left">By creating an account, you agree to our</span>
+<div class="flex gap-4">
+<a class="hover:text-primary hover:underline transition-colors" href="#">Terms of Service</a>
+<span>·</span>
+<a class="hover:text-primary hover:underline transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+</main>
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</body></html>
