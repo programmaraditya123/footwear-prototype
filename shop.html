@@ -175,6 +175,7 @@
             box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
         }
       </style>
+<link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
 <!-- TopNavBar (Desktop) -->
@@ -197,25 +198,27 @@
 </div>
 </header>
 <!-- Main Content Canvas -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row gap-gutter">
+<main class="shop-layout flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row gap-gutter">
 <!-- Sidebar Filters -->
-<aside class="w-full md:w-64 flex-shrink-0 mb-8 md:mb-0">
-<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md mb-8">Filters</h2>
+<div class="shop-filter-backdrop" data-filter-close></div>
+<aside class="shop-filters w-full md:w-64 flex-shrink-0 mb-8 md:mb-0" id="shop-filters" aria-label="Product filters">
+<div class="shop-filter-heading"><div><span class="shop-filter-eyebrow">Refine selection</span><h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md">Filters</h2></div><button class="shop-filter-close" type="button" data-filter-close aria-label="Close filters"><span class="material-symbols-outlined">close</span></button></div>
+<button class="shop-clear-filters" type="button">Clear all</button>
 <div class="space-y-6">
 <!-- Gender -->
 <div>
 <h3 class="font-label-lg text-label-lg mb-3">Gender</h3>
 <div class="space-y-2">
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="gender" value="men" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Men</span>
 </label>
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="gender" value="women" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Women</span>
 </label>
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="gender" value="kids" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Kids</span>
 </label>
 </div>
@@ -226,23 +229,23 @@
 <h3 class="font-label-lg text-label-lg mb-3">Occasion</h3>
 <div class="space-y-2">
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="occasion" value="school" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">School</span>
 </label>
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="occasion" value="casual" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Casual</span>
 </label>
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="occasion" value="wedding" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Wedding</span>
 </label>
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="occasion" value="formal" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Formal</span>
 </label>
 <label class="flex items-center gap-3 cursor-pointer min-h-[48px]">
-<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<input class="rounded border-outline text-primary focus:ring-primary h-5 w-5" data-filter="occasion" value="running" type="checkbox"/>
 <span class="font-body-md text-body-md text-on-surface-variant">Running</span>
 </label>
 </div>
@@ -260,13 +263,20 @@
 <button class="h-12 border border-outline rounded flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface-variant">12</button>
 </div>
 </div>
+<hr class="border-surface-variant"/>
+<div class="shop-price-filter">
+<div class="flex items-center justify-between mb-3"><h3 class="font-label-lg text-label-lg">Maximum price</h3><output id="price-output">$250</output></div>
+<input id="price-filter" type="range" min="100" max="250" step="10" value="250" aria-label="Maximum price"/>
+<div class="flex justify-between text-sm text-on-surface-variant mt-2"><span>$100</span><span>$250+</span></div>
 </div>
+</div>
+<button class="shop-apply-filters" type="button" data-filter-close>Show products</button>
 </aside>
 <!-- Product Grid Area -->
 <div class="flex-grow">
 <!-- Top Actions -->
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-<p class="text-on-surface-variant font-body-md text-body-md">Showing 1-12 of 48 products</p>
+<div class="shop-actions flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+<div class="flex items-center gap-3"><button class="shop-filter-trigger" type="button" aria-controls="shop-filters" aria-expanded="false"><span class="material-symbols-outlined">tune</span>Filters <span class="shop-filter-count" hidden>0</span></button><p class="shop-results-count text-on-surface-variant font-body-md text-body-md">Showing 4 products</p></div>
 <div class="flex items-center gap-3 min-h-[48px]">
 <span class="font-label-lg text-label-lg">Sort by:</span>
 <select class="bg-surface-container-low border-none rounded-lg px-4 py-2 font-body-md text-body-md focus:ring-2 focus:ring-primary min-h-[48px]">
@@ -398,4 +408,5 @@
 <a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors hover:text-white" href="#">Store Locator</a>
 </div>
 </footer>
+<script src="app.js"></script>
 </body></html>
