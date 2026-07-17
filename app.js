@@ -6,12 +6,15 @@
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const toast = (message, type = '') => { const old = $('.lux-toast'); if (old) old.remove(); const el = document.createElement('div'); el.className = `lux-toast ${type}`; el.setAttribute('role','status'); el.textContent = message; document.body.append(el); setTimeout(() => el.remove(), 2800); };
+  document.body.dataset.page=page.replace('.html','');document.body.classList.add('lux-page');
+  $$('img').forEach((img,i)=>{if(i>0&&!img.hasAttribute('loading'))img.loading='lazy';img.decoding='async';});
 
   // Make the prototype work from a local folder as well as a web server.
   $$('a[href^="/"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/^\//, '') || 'index.html'));
   const destinations = {home:'index.html',shop:'shop.html',categories:'shop.html',about:'about.html',wishlist:'wishlist.html',contact:'contact.html',profile:'login.html',login:'login.html','about us':'about.html'};
   $$('a[href="#"], a:not([href])').forEach(a => { const label = a.textContent.trim().toLowerCase(); const key = Object.keys(destinations).find(k => label === k || label.includes(k)); if (key) a.href = destinations[key]; });
   $$('a').forEach(a => { if (/LUXE STEP/i.test(a.textContent) && (a.getAttribute('href') === '#' || !a.getAttribute('href'))) a.href='index.html'; });
+  $$('nav a,header a').forEach(a=>{const href=(a.getAttribute('href')||'').split('?')[0].replace(/^\//,'');if(href===page||(page==='index.html'&&href==='')){a.setAttribute('aria-current','page');}});
 
   // Home calls-to-action and category cards.
   if (page === 'index.html') {
@@ -69,5 +72,10 @@
 
   // Newsletter and non-page placeholder links provide clear feedback.
   $$('button').filter(b=>/^join$/i.test(b.textContent.trim())).forEach(btn=>btn.onclick=()=>{const input=btn.parentElement?.querySelector('input');if(input?.value&&input.checkValidity())toast('You’re on the list. Welcome to Luxe Step.','success');else input?.reportValidity();});
+  const reveals=$$('[data-reveal]');if(reveals.length){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});reveals.forEach(el=>observer.observe(el));}
+  $$('main section, main>div').forEach((el,i)=>{if(i>0&&!el.hasAttribute('data-reveal')&&!el.closest('form'))el.classList.add('lux-auto-reveal');});
+  if($('.lux-auto-reveal')){const autoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');autoObserver.unobserve(entry.target);}}),{threshold:.06});$$('.lux-auto-reveal').forEach(el=>autoObserver.observe(el));}
+  $$('button,.bg-primary').forEach(el=>el.addEventListener('pointerdown',e=>{const r=document.createElement('span');r.className='lux-ripple';const box=el.getBoundingClientRect();r.style.left=`${e.clientX-box.left}px`;r.style.top=`${e.clientY-box.top}px`;el.append(r);setTimeout(()=>r.remove(),550);}));
+  window.addEventListener('pageshow',()=>document.body.classList.add('lux-ready'));
   $$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('This section is included in the full commerce release.');}));
 })();
